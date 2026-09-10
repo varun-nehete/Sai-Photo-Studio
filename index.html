@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Sai Photo Studio</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <h1>Sai Photo Studio</h1>
+
+        <nav>
+
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#contact">Contact</a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero" id="home">
+
+        <p class="hero-small">
+            SAI PHOTO STUDIO
+        </p>
+
+        <h2>
+            Capture Your Beautiful Moments
+        </h2>
+
+        <p class="hero-description">
+            Professional photography for weddings,
+            portraits, events and special moments.
+        </p>
+
+        <div class="hero-buttons">
+
+            <button onclick="openBookingForm()">
+                Book Now
+            </button>
+
+            <button class="secondary-button"
+                    onclick="document.getElementById('portfolio').scrollIntoView({behavior: 'smooth'})">
+                View Portfolio
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= BOOKING ================= -->
+
+    <section class="booking" id="booking">
+
+        <div class="booking-container">
+
+            <div class="booking-heading">
+
+                <p class="booking-small">
+                    BOOK YOUR SESSION
+                </p>
+
+                <h2>
+                    Let's Capture Your Moments
+                </h2>
+
+                <p>
+                    Tell us a little about your photography requirements
+                    and we will get back to you.
+                </p>
+
+            </div>
+
+
+            <form id="bookingForm">
+
+                <div class="form-group">
+
+                    <label for="name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="phone">Phone Number</label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Enter your phone number"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="service">
+                        Photography Service
+                    </label>
+
+                    <select id="service" required>
+
+                        <option value="">
+                            Choose a service
+                        </option>
+
+                        <option>Wedding Photography</option>
+                        <option>Pre-Wedding Photography</option>
+                        <option>Event Photography</option>
+                        <option>Portrait Photography</option>
+                        <option>Baby & Family</option>
+                        <option>Product Photography</option>
+                        <option>Photo Editing</option>
+                        <option>Photo & Video</option>
+                        <option>Studio Photography</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="date">
+                        Preferred Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group full-width">
+
+                    <label for="message">
+                        Additional Details
+                    </label>
+
+                    <textarea
+                        id="message"
+                        placeholder="Tell us about your event or requirements..."
+                    ></textarea>
+
+                </div>
+
+
+                <div class="booking-submit">
+
+                    <button type="submit">
+                        Send Enquiry
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p id="bookingMessage"></p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= ABOUT ================= -->
+
+    <section class="about" id="about">
+
+        <div class="about-container">
+
+            <div class="about-image">
+
+                <img
+                    src="images/about.png"
+                    alt="Sai Photo Studio"
+                >
+
+            </div>
+
+
+            <div class="about-content">
+
+                <p class="about-small">
+                    ABOUT OUR STUDIO
+                </p>
+
+                <h2>
+                    Creating Memories That Last Forever
+                </h2>
+
+                <p>
+                    Sai Photo Studio captures your special
+                    moments and turns them into beautiful
+                    memories.
+                </p>
+
+                <p>
+                    We provide professional photography and
+                    editing services for weddings, portraits,
+                    events and other important occasions.
+                </p>
+
+                <div class="about-points">
+
+                    <p>✓ Professional Photography</p>
+                    <p>✓ Creative & Quality Work</p>
+                    <p>✓ Professional Photo Editing</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= SERVICES ================= -->
+
+    <section class="services" id="services">
+
+        <h2>Our Services</h2>
+
+        <p class="services-intro">
+            Professional photography services for
+            every special moment.
+        </p>
+
+
+        <div class="service-container">
+
+
+            <!-- Wedding -->
+
+            <div class="service-card"
+                 onclick="selectService('Wedding Photography')">
+
+                <div class="service-icon">💍</div>
+
+                <h3>Wedding Photography</h3>
+
+                <p>
+                    Capture every beautiful moment of
+                    your special day with professional
+                    wedding photography.
+                </p>
+
+            </div>
+
+
+            <!-- Pre-Wedding -->
+
+            <div class="service-card"
+                 onclick="selectService('Pre-Wedding Photography')">
+
+                <div class="service-icon">❤️</div>
+
+                <h3>Pre-Wedding Photography</h3>
+
+                <p>
+                    Creative couple photography sessions
+                    designed to capture your story.
+                </p>
+
+            </div>
+
+
+            <!-- Event -->
+
+            <div class="service-card"
+                 onclick="selectService('Event Photography')">
+
+                <div class="service-icon">🎉</div>
+
+                <h3>Event Photography</h3>
+
+                <p>
+                    Professional coverage for birthdays,
+                    parties, celebrations and events.
+                </p>
+
+            </div>
+
+
+            <!-- Portrait -->
+
+            <div class="service-card"
+                 onclick="selectService('Portrait Photography')">
+
+                <div class="service-icon">👤</div>
+
+                <h3>Portrait Photography</h3>
+
+                <p>
+                    Professional portraits for personal,
+                    professional and creative needs.
+                </p>
+
+            </div>
+
+
+            <!-- Baby & Family -->
+
+            <div class="service-card"
+                 onclick="selectService('Baby & Family')">
+
+                <div class="service-icon">👶</div>
+
+                <h3>Baby & Family</h3>
+
+                <p>
+                    Preserve beautiful childhood and
+                    family memories for years to come.
+                </p>
+
+            </div>
+
+
+            <!-- Product -->
+
+            <div class="service-card"
+                 onclick="selectService('Product Photography')">
+
+                <div class="service-icon">📦</div>
+
+                <h3>Product Photography</h3>
+
+                <p>
+                    Clear and attractive product images
+                    for businesses and online catalogues.
+                </p>
+
+            </div>
+
+
+            <!-- Photo Editing -->
+
+            <div class="service-card"
+                 onclick="selectService('Photo Editing')">
+
+                <div class="service-icon">🎨</div>
+
+                <h3>Photo Editing</h3>
+
+                <p>
+                    Professional editing, retouching
+                    and enhancement of photographs.
+                </p>
+
+            </div>
+
+
+            <!-- Photo & Video -->
+
+            <div class="service-card"
+                 onclick="selectService('Photo & Video')">
+
+                <div class="service-icon">🎥</div>
+
+                <h3>Photo & Video</h3>
+
+                <p>
+                    Combined photography and video
+                    coverage for important occasions.
+                </p>
+
+            </div>
+
+
+            <!-- Studio -->
+
+            <div class="service-card"
+                 onclick="selectService('Studio Photography')">
+
+                <div class="service-icon">📸</div>
+
+                <h3>Studio Photography</h3>
+
+                <p>
+                    Indoor studio sessions with controlled
+                    lighting and professional setups.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= PORTFOLIO ================= -->
+
+    <section class="portfolio" id="portfolio">
+
+        <h2>Our Portfolio</h2>
+
+        <p>
+            A glimpse of our recent photography work.
+        </p>
+
+
+        <div class="portfolio-grid">
+
+            <div class="portfolio-item">
+
+                <img
+                    src="images/photo1.jpg"
+                    alt="Wedding Photography"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+
+            <div class="portfolio-item">
+
+                <img
+                    src="images/photo2.jpg"
+                    alt="Wedding Couple"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+
+            <div class="portfolio-item">
+
+                <img
+                    src="images/photo3.jpg"
+                    alt="Wedding Celebration"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+
+            <div class="portfolio-item">
+
+                <img
+                    src="images/photo4.jpg"
+                    alt="Baby and Family Photography"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+
+            <div class="portfolio-item">
+
+                <img
+                    src="images/photo5.jpg"
+                    alt="Traditional Portrait Photography"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+
+            <div class="portfolio-item">
+
+                <img
+                    src="images/photo6.avif"
+                    alt="Birthday Event Photography"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= CONTACT ================= -->
+
+    <section class="contact" id="contact">
+
+        <h2>Contact Us</h2>
+
+        <p>
+            Get in touch with Sai Photo Studio for bookings and enquiries.
+        </p>
+
+
+        <div class="contact-info">
+
+            <p>
+                📞 <strong>Phone:</strong>
+                <a href="tel:9819326214">
+                    9819326214
+                </a>
+            </p>
+
+
+            <p>
+                📧 <strong>Email:</strong>
+                saiphotostudio@gmail.com
+            </p>
+
+
+            <p>
+
+                📍 <strong>Address:</strong><br>
+
+                <a
+                    href="https://www.google.com/maps/search/?api=1&query=6V74%2B82W%20Nirmal%20Singh%20Chawl%2C%20Gaondevi%20Road%2C%20Poisar%2C%20Kandivali%20East%2C%20Mumbai%2C%20Maharashtra%20400101"
+                    target="_blank"
+                >
+
+                    6V74+82W, Nirmal Singh Chawl,<br>
+                    Gaondevi Road, Poisar, Kandivali East,<br>
+                    Mumbai, Maharashtra – 400101
+
+                </a>
+
+            </p>
+
+        </div>
+
+
+        <button onclick="openBookingForm()">
+            Book Now
+        </button>
+
+    </section>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            © 2026 Sai Photo Studio
+        </p>
+
+    </footer>
+
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="js/script.js"></script>
+
+
+
+    <!-- ================= IMAGE VIEWER ================= -->
+
+    <div
+        id="imageModal"
+        class="image-modal"
+        onclick="closeImage()"
+    >
+
+        <img
+            id="modalImage"
+            src=""
+            alt="Portfolio Image"
+        >
+
+    </div>
+
+
+</body>
+
+</html>
