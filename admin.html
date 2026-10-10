@@ -16,6 +16,79 @@
 
         <h1>Booking Enquiries</h1>
 
+        <!-- ================= OFFLINE BOOKING ================= -->
+
+        <h2>Add Offline Booking</h2>
+
+        <form id="offlineBookingForm">
+
+            <input
+                type="text"
+                id="offlineName"
+                placeholder="Customer Name"
+                required
+            >
+
+            <input
+                type="tel"
+                id="offlinePhone"
+                placeholder="Phone Number"
+                required
+            >
+
+            <select id="offlineService" required>
+                <option value="">Select Service</option>
+                <option value="Wedding Photography">Wedding Photography</option>
+                <option value="Pre-Wedding Photography">Pre-Wedding Photography</option>
+                <option value="Birthday Photography">Birthday Photography</option>
+                <option value="Event Photography">Event Photography</option>
+                <option value="Baby & Family">Baby & Family</option>
+                <option value="Portrait Photography">Portrait Photography</option>
+                <option value="Product Photography">Product Photography</option>
+                <option value="Photo Editing">Photo Editing</option>
+                <option value="Videography">Videography</option>
+            </select>
+
+            <input
+                type="date"
+                id="offlineDate"
+                required
+            >
+
+            <select id="offlineTimeSlot" required>
+                <option value="">Select Time Slot</option>
+                <option value="10:00 - 11:00">10:00 - 11:00</option>
+                <option value="11:00 - 12:00">11:00 - 12:00</option>
+                <option value="12:00 - 13:00">12:00 - 13:00</option>
+                <option value="13:00 - 14:00">13:00 - 14:00</option>
+                <option value="14:00 - 15:00">14:00 - 15:00</option>
+                <option value="15:00 - 16:00">15:00 - 16:00</option>
+                <option value="16:00 - 17:00">16:00 - 17:00</option>
+                <option value="17:00 - 18:00">17:00 - 18:00</option>
+                <option value="18:00 - 19:00">18:00 - 19:00</option>
+                <option value="19:00 - 20:00">19:00 - 20:00</option>
+                <option value="20:00 - 21:00">20:00 - 21:00</option>
+                <option value="21:00 - 22:00">21:00 - 22:00</option>
+            </select>
+
+            <textarea
+                id="offlineMessage"
+                placeholder="Message (optional)"
+            ></textarea>
+
+            <button type="submit">
+                Add Offline Booking
+            </button>
+
+        </form>
+
+        <p id="offlineBookingMessage"></p>
+
+
+        <!-- ================= EXISTING BOOKINGS ================= -->
+
+        <h2>All Bookings</h2>
+
         <div id="bookingList">
             Loading bookings...
         </div>
