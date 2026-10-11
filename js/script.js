@@ -14,6 +14,117 @@ function openBookingForm() {
 }
 
 
+// ================= IMAGE VIEWER =================
+
+function openImage(imageSrc) {
+
+    const imageModal =
+        document.getElementById("imageModal");
+
+    const modalImage =
+        document.getElementById("modalImage");
+
+    if (imageModal && modalImage) {
+
+        modalImage.src = imageSrc;
+
+        // Reset zoom whenever a new image opens
+        modalImage.style.transform = "scale(1)";
+
+        modalImage.style.cursor = "zoom-in";
+
+        imageModal.style.display = "flex";
+
+        document.body.style.overflow = "hidden";
+    }
+}
+
+
+// ================= CLOSE IMAGE VIEWER =================
+
+function closeImage() {
+
+    const imageModal =
+        document.getElementById("imageModal");
+
+    const modalImage =
+        document.getElementById("modalImage");
+
+    if (imageModal) {
+
+        imageModal.style.display = "none";
+    }
+
+    if (modalImage) {
+
+        modalImage.style.transform = "scale(1)";
+    }
+
+    document.body.style.overflow = "";
+}
+
+
+// ================= IMAGE ZOOM =================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const imageModal =
+        document.getElementById("imageModal");
+
+    const modalImage =
+        document.getElementById("modalImage");
+
+    if (imageModal && modalImage) {
+
+        // Zoom in and out using the mouse wheel
+        modalImage.addEventListener("wheel", function (event) {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            let zoom = parseFloat(
+                this.style.transform.replace("scale(", "").replace(")", "")
+            ) || 1;
+
+            // Zoom in
+            if (event.deltaY < 0) {
+                zoom += 0.2;
+            }
+
+            // Zoom out
+            else {
+                zoom -= 0.2;
+            }
+
+            // Keep zoom between 1x and 4x
+            zoom = Math.max(1, Math.min(4, zoom));
+
+            // Zoom towards the mouse pointer
+            const rect = this.getBoundingClientRect();
+
+            const x = ((event.clientX - rect.left) / rect.width) * 100;
+            const y = ((event.clientY - rect.top) / rect.height) * 100;
+
+            this.style.transformOrigin = `${x}% ${y}%`;
+            this.style.transform = `scale(${zoom})`;
+
+        }, { passive: false });
+
+        // Close the image viewer using the Escape key
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                closeImage();
+            }
+
+        });
+
+    }
+
+});
+
+
+
 // ================= BOOKING SYSTEM =================
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -49,133 +160,17 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("otherServiceMessage");
 
 
-   // ================= LIVE INPUT VALIDATION =================
+    // ================= LIVE INPUT VALIDATION =================
 
 
-// ================= FULL NAME =================
+    // ================= FULL NAME =================
 
-const nameInput =
-    document.getElementById("name");
+    const nameInput =
+        document.getElementById("name");
 
-if (nameInput) {
+    if (nameInput) {
 
-    nameInput.addEventListener("keydown", function (event) {
-
-        // Allow control keys
-
-        if (
-            event.key === "Backspace" ||
-            event.key === "Delete" ||
-            event.key === "ArrowLeft" ||
-            event.key === "ArrowRight" ||
-            event.key === "ArrowUp" ||
-            event.key === "ArrowDown" ||
-            event.key === "Home" ||
-            event.key === "End" ||
-            event.key === "Tab"
-        ) {
-            return;
-        }
-
-
-        // Allow Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+X
-
-        if (event.ctrlKey || event.metaKey) {
-            return;
-        }
-
-
-        // Allow only letters and space
-
-        if (!/^[A-Za-z ]$/.test(event.key)) {
-
-            event.preventDefault();
-
-        }
-
-    });
-
-
-    // Handle pasted text
-
-    nameInput.addEventListener("input", function () {
-
-        this.value =
-            this.value
-                .replace(/[^A-Za-z ]/g, "")
-                .replace(/\s{2,}/g, " ")
-                .replace(/^\s+/, "");
-
-    });
-
-}
-
-
-// ================= PHONE NUMBER =================
-
-const phoneInput =
-    document.getElementById("phone");
-
-if (phoneInput) {
-
-    phoneInput.addEventListener("keydown", function (event) {
-
-        // Allow control keys
-
-        if (
-            event.key === "Backspace" ||
-            event.key === "Delete" ||
-            event.key === "ArrowLeft" ||
-            event.key === "ArrowRight" ||
-            event.key === "ArrowUp" ||
-            event.key === "ArrowDown" ||
-            event.key === "Home" ||
-            event.key === "End" ||
-            event.key === "Tab"
-        ) {
-            return;
-        }
-
-
-        // Allow Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+X
-
-        if (event.ctrlKey || event.metaKey) {
-            return;
-        }
-
-
-        // Allow only numbers
-
-        if (!/^[0-9]$/.test(event.key)) {
-
-            event.preventDefault();
-
-        }
-
-    });
-
-
-    // Handle pasted text and maximum 10 digits
-
-    phoneInput.addEventListener("input", function () {
-
-        this.value =
-            this.value
-                .replace(/[^0-9]/g, "")
-                .substring(0, 10);
-
-    });
-
-}
-
-
-// ================= OTHER SERVICE =================
-
-if (otherServiceInput) {
-
-    otherServiceInput.addEventListener(
-        "keydown",
-        function (event) {
+        nameInput.addEventListener("keydown", function (event) {
 
             // Allow control keys
 
@@ -201,7 +196,7 @@ if (otherServiceInput) {
             }
 
 
-            // Allow only letters and spaces
+            // Allow only letters and space
 
             if (!/^[A-Za-z ]$/.test(event.key)) {
 
@@ -209,15 +204,12 @@ if (otherServiceInput) {
 
             }
 
-        }
-    );
+        });
 
 
-    // Handle pasted text
+        // Handle pasted text
 
-    otherServiceInput.addEventListener(
-        "input",
-        function () {
+        nameInput.addEventListener("input", function () {
 
             this.value =
                 this.value
@@ -225,10 +217,129 @@ if (otherServiceInput) {
                     .replace(/\s{2,}/g, " ")
                     .replace(/^\s+/, "");
 
-        }
-    );
+        });
 
-}
+    }
+
+
+    // ================= PHONE NUMBER =================
+
+    const phoneInput =
+        document.getElementById("phone");
+
+    if (phoneInput) {
+
+        phoneInput.addEventListener("keydown", function (event) {
+
+            // Allow control keys
+
+            if (
+                event.key === "Backspace" ||
+                event.key === "Delete" ||
+                event.key === "ArrowLeft" ||
+                event.key === "ArrowRight" ||
+                event.key === "ArrowUp" ||
+                event.key === "ArrowDown" ||
+                event.key === "Home" ||
+                event.key === "End" ||
+                event.key === "Tab"
+            ) {
+                return;
+            }
+
+
+            // Allow Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+X
+
+            if (event.ctrlKey || event.metaKey) {
+                return;
+            }
+
+
+            // Allow only numbers
+
+            if (!/^[0-9]$/.test(event.key)) {
+
+                event.preventDefault();
+
+            }
+
+        });
+
+
+        // Handle pasted text and maximum 10 digits
+
+        phoneInput.addEventListener("input", function () {
+
+            this.value =
+                this.value
+                    .replace(/[^0-9]/g, "")
+                    .substring(0, 10);
+
+        });
+
+    }
+
+
+    // ================= OTHER SERVICE =================
+
+    if (otherServiceInput) {
+
+        otherServiceInput.addEventListener(
+            "keydown",
+            function (event) {
+
+                // Allow control keys
+
+                if (
+                    event.key === "Backspace" ||
+                    event.key === "Delete" ||
+                    event.key === "ArrowLeft" ||
+                    event.key === "ArrowRight" ||
+                    event.key === "ArrowUp" ||
+                    event.key === "ArrowDown" ||
+                    event.key === "Home" ||
+                    event.key === "End" ||
+                    event.key === "Tab"
+                ) {
+                    return;
+                }
+
+
+                // Allow Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+X
+
+                if (event.ctrlKey || event.metaKey) {
+                    return;
+                }
+
+
+                // Allow only letters and spaces
+
+                if (!/^[A-Za-z ]$/.test(event.key)) {
+
+                    event.preventDefault();
+
+                }
+
+            }
+        );
+
+
+        // Handle pasted text
+
+        otherServiceInput.addEventListener(
+            "input",
+            function () {
+
+                this.value =
+                    this.value
+                        .replace(/[^A-Za-z ]/g, "")
+                        .replace(/\s{2,}/g, " ")
+                        .replace(/^\s+/, "");
+
+            }
+        );
+
+    }
 
 
     // ================= SHOW / HIDE OTHER SERVICE =================
@@ -241,24 +352,36 @@ if (otherServiceInput) {
 
                 if (this.value === "Other") {
 
-                    otherServiceGroup.style.display =
-                        "block";
+                    if (otherServiceGroup) {
 
-                    otherServiceInput.required =
-                        true;
+                        otherServiceGroup.style.display =
+                            "block";
+                    }
+
+                    if (otherServiceInput) {
+
+                        otherServiceInput.required =
+                            true;
+                    }
 
                 }
 
                 else {
 
-                    otherServiceGroup.style.display =
-                        "none";
+                    if (otherServiceGroup) {
 
-                    otherServiceInput.required =
-                        false;
+                        otherServiceGroup.style.display =
+                            "none";
+                    }
 
-                    otherServiceInput.value =
-                        "";
+                    if (otherServiceInput) {
+
+                        otherServiceInput.required =
+                            false;
+
+                        otherServiceInput.value =
+                            "";
+                    }
 
                     if (otherServiceMessage) {
 
@@ -528,8 +651,7 @@ if (otherServiceInput) {
 
                 // ================= OTHER SERVICE VALIDATION =================
 
-                let finalService =
-                    service;
+                let finalService = service;
 
 
                 if (service === "Other") {
@@ -557,12 +679,6 @@ if (otherServiceInput) {
 
                     }
 
-
-                    otherServiceMessage.textContent =
-                        "";
-
-
-                    // Store the custom service name
 
                     finalService =
                         otherService;
@@ -604,7 +720,7 @@ if (otherServiceInput) {
                 }
 
 
-                // ================= SELECTED SLOT =================
+                // ================= TIME SLOT VALIDATION =================
 
                 const selectedSlot =
                     timeSlotSelect.value;
@@ -622,44 +738,6 @@ if (otherServiceInput) {
                 }
 
 
-                // ================= CHECK VALID TIME SLOT =================
-
-                const validTimeSlots = [
-
-                    "10:00 - 11:00",
-                    "11:00 - 12:00",
-                    "12:00 - 13:00",
-                    "13:00 - 14:00",
-                    "14:00 - 15:00",
-                    "15:00 - 16:00",
-                    "16:00 - 17:00",
-                    "17:00 - 18:00",
-                    "18:00 - 19:00",
-                    "19:00 - 20:00",
-                    "20:00 - 21:00",
-                    "21:00 - 22:00"
-
-                ];
-
-
-                if (
-                    !validTimeSlots.includes(
-                        selectedSlot
-                    )
-                ) {
-
-                    bookingMessage.textContent =
-                        "Please select a valid time slot.";
-
-                    timeSlotSelect.focus();
-
-                    return;
-
-                }
-
-
-                // ================= GET START AND END TIME =================
-
                 const startTime =
                     selectedSlot.split(" - ")[0];
 
@@ -670,9 +748,7 @@ if (otherServiceInput) {
                 // ================= ADDITIONAL DETAILS =================
 
                 const message =
-                    document.getElementById(
-                        "message"
-                    ).value.trim();
+                    document.getElementById("message").value.trim();
 
 
                 if (message.length > 300) {
@@ -689,35 +765,25 @@ if (otherServiceInput) {
 
                 const bookingData = {
 
-                    name:
-                        name,
+                    name: name,
 
-                    phone:
-                        phone,
+                    phone: phone,
 
-                    service:
-                        finalService,
+                    service: finalService,
 
-                    bookingDate:
-                        date,
+                    bookingDate: date,
 
-                    timeSlot:
-                        selectedSlot,
+                    startTime: startTime,
 
-                    startTime:
-                        startTime,
+                    endTime: endTime,
 
-                    endTime:
-                        endTime,
+                    timeSlot: selectedSlot,
 
-                    message:
-                        message,
+                    message: message,
 
-                    bookingType:
-                        "ONLINE",
+                    bookingType: "ONLINE",
 
-                    status:
-                        "BOOKED"
+                    status: "BOOKED"
 
                 };
 
@@ -730,87 +796,63 @@ if (otherServiceInput) {
                         await fetch(
                             "http://localhost:8080/api/bookings",
                             {
-
                                 method: "POST",
 
                                 headers: {
-
-                                    "Content-Type":
-                                        "application/json"
-
+                                    "Content-Type": "application/json"
                                 },
 
-                                body:
-                                    JSON.stringify(
-                                        bookingData
-                                    )
-
+                                body: JSON.stringify(bookingData)
                             }
                         );
 
-
-                    // ================= SUCCESS =================
 
                     if (response.ok) {
 
                         bookingMessage.textContent =
                             "Your booking has been submitted successfully!";
 
-
-                        // Clear form
-
                         bookingForm.reset();
 
-
-                        // Hide Other Service
-
-                        otherServiceGroup.style.display =
-                            "none";
-
-
-                        otherServiceInput.required =
-                            false;
-
-
-                        otherServiceInput.value =
-                            "";
-
-
-                        if (otherServiceMessage) {
-
-                            otherServiceMessage.textContent =
-                                "";
-
+                        if (otherServiceGroup) {
+                            otherServiceGroup.style.display = "none";
                         }
 
+                        if (otherServiceInput) {
+                            otherServiceInput.required = false;
+                        }
 
-                        // Clear time slots
+                        if (otherServiceMessage) {
+                            otherServiceMessage.textContent = "";
+                        }
 
                         timeSlotSelect.innerHTML =
                             '<option value="">Select a time slot</option>';
-
-
-                        // Clear slot message
 
                         slotMessage.textContent =
                             "Select a service and date to view available slots.";
 
                     }
 
+                   
+else {
 
-                    // ================= BOOKING ERROR =================
+    const errorMessage = await response.text();
 
-                    else {
+    if (response.status === 409) {
+        bookingMessage.textContent =
+            "This time slot is already booked. Please select another slot.";
+    } else if (errorMessage && errorMessage.trim() !== "" &&
+               errorMessage.trim().toLowerCase() !== "null") {
+        bookingMessage.textContent = errorMessage;
+    } else {
+        bookingMessage.textContent =
+            "Booking failed. Please check the selected date and time and try again.";
+    }
 
-                        const errorMessage =
-                            await response.text();
+}
 
 
-                        bookingMessage.textContent =
-                            errorMessage ||
-                            "This time slot is already booked.";
-
-                    }
 
                 }
 
@@ -822,7 +864,6 @@ if (otherServiceInput) {
                         error
                     );
 
-
                     bookingMessage.textContent =
                         "Unable to connect to the server.";
 
@@ -833,152 +874,4 @@ if (otherServiceInput) {
 
     }
 
-
-    // ================= IMAGE ZOOM =================
-
-    const modalImage =
-        document.getElementById(
-            "modalImage"
-        );
-
-
-    if (modalImage) {
-
-        modalImage.addEventListener(
-            "click",
-            function (event) {
-
-                event.stopPropagation();
-
-
-                if (
-                    this.style.transform ===
-                    "scale(1.8)"
-                ) {
-
-                    this.style.transform =
-                        "scale(1)";
-
-                }
-
-                else {
-
-                    this.style.transform =
-                        "scale(1.8)";
-
-                }
-
-            }
-        );
-
-    }
-
 });
-
-
-// ================= SERVICE BOOKING =================
-
-function selectService(serviceName) {
-
-    const serviceSelect =
-        document.getElementById(
-            "service"
-        );
-
-    const bookingSection =
-        document.getElementById(
-            "booking"
-        );
-
-
-    if (
-        serviceSelect &&
-        bookingSection
-    ) {
-
-        serviceSelect.value =
-            serviceName;
-
-
-        bookingSection.scrollIntoView({
-            behavior: "smooth"
-        });
-
-
-        // Show/hide Other Service if required
-
-        serviceSelect.dispatchEvent(
-            new Event("change")
-        );
-
-    }
-
-}
-
-
-// ================= OPEN IMAGE =================
-
-function openImage(imageSrc) {
-
-    const modal =
-        document.getElementById(
-            "imageModal"
-        );
-
-    const modalImage =
-        document.getElementById(
-            "modalImage"
-        );
-
-
-    if (
-        modal &&
-        modalImage
-    ) {
-
-        modalImage.src =
-            imageSrc;
-
-
-        modal.style.display =
-            "flex";
-
-
-        modalImage.style.transform =
-            "scale(1)";
-
-    }
-
-}
-
-
-// ================= CLOSE IMAGE =================
-
-function closeImage() {
-
-    const modal =
-        document.getElementById(
-            "imageModal"
-        );
-
-    const modalImage =
-        document.getElementById(
-            "modalImage"
-        );
-
-
-    if (
-        modal &&
-        modalImage
-    ) {
-
-        modalImage.style.transform =
-            "scale(1)";
-
-
-        modal.style.display =
-            "none";
-
-    }
-
-}

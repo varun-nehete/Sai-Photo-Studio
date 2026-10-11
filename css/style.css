@@ -2,11 +2,10 @@ html {
     scroll-behavior: smooth;
 }
 
-
 /* ================= GENERAL ================= */
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
     margin: 0;
     color: #252525;
     background-color: #F6F2EA;
@@ -15,7 +14,6 @@ body {
 section {
     padding: 60px 10%;
 }
-
 
 /* ================= HEADER ================= */
 
@@ -28,6 +26,7 @@ header {
 
 header h1 {
     margin: 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 28px;
     letter-spacing: 1px;
 }
@@ -47,130 +46,92 @@ nav a:hover {
     color: #B86F55;
 }
 
-
 /* ================= HERO ================= */
 
 .hero {
     position: relative;
-
     height: 600px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     text-align: center;
-
     overflow: hidden;
-
     background-color: #171717;
 }
-
 
 /* ================= HERO SLIDESHOW ================= */
 
 .hero-slideshow {
     position: absolute;
-
     top: 0;
     left: 0;
-
     width: 500%;
     height: 100%;
-
     display: flex;
-
     animation: slideHero 20s infinite;
 }
-
 
 .hero-slideshow img {
     width: 20%;
     height: 100%;
-
     object-fit: cover;
-
     flex-shrink: 0;
-
     display: block;
 }
-
 
 /* ================= HERO OVERLAY ================= */
 
 .hero-overlay {
     position: absolute;
-
     top: 0;
     left: 0;
-
     width: 100%;
     height: 100%;
-
     background: rgba(0, 0, 0, 0.55);
-
     z-index: 1;
 }
-
 
 /* ================= HERO CONTENT ================= */
 
 .hero-content {
     position: relative;
-
     z-index: 2;
-
     max-width: 1000px;
-
     padding: 40px 20px;
 }
-
 
 /* ================= HERO SMALL TEXT ================= */
 
 .hero-small {
     color: #D8C7A3;
-
     font-size: 18px;
-
     letter-spacing: 5px;
-
     margin-bottom: 20px;
 }
-
 
 /* ================= HERO HEADING ================= */
 
 .hero h2 {
     color: #F6F2EA;
-
+    font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 60px;
-
     line-height: 1.1;
-
     margin: 0 auto 25px;
 }
-
 
 /* ================= HERO DESCRIPTION ================= */
 
 .hero-description {
     color: #F6F2EA;
-
     font-size: 22px;
-
     line-height: 1.6;
-
     max-width: 800px;
-
     margin: 0 auto 35px;
 }
-
 
 /* ================= HERO SLIDE ANIMATION ================= */
 
 @keyframes slideHero {
-
     0% {
         transform: translateX(0);
     }
@@ -216,150 +177,106 @@ nav a:hover {
     }
 }
 
-
 /* ================= BUTTON ================= */
 
 button {
     padding: 12px 28px;
-
     border: none;
-
     background-color: #B86F55;
-
     color: white;
-
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
     font-size: 15px;
-
     font-weight: bold;
-
     cursor: pointer;
-
     border-radius: 4px;
 }
 
 button:hover {
     background-color: #F6F2EA;
-
     color: #171717;
 }
-
 
 /* ================= SECONDARY BUTTON ================= */
 
 .secondary-button {
     background-color: transparent;
-
     border: 1px solid #F6F2EA;
-
     color: #F6F2EA;
 }
 
 .secondary-button:hover {
     background-color: #F6F2EA;
-
     color: #171717;
 }
-
 
 /* ================= BOOKING ================= */
 
 .booking {
     background-color: #DDD7CE;
-
     text-align: center;
 }
 
 .booking-container {
     max-width: 900px;
-
     margin: auto;
 }
 
 .booking-heading {
     max-width: 650px;
-
     margin: 0 auto 40px;
 }
 
 .booking-small {
     color: #B86F55;
-
     font-size: 13px;
-
     letter-spacing: 3px;
-
     font-weight: bold;
-
     margin-bottom: 12px;
 }
 
 .booking-heading h2 {
-    font-family: Georgia, serif;
-
+    font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 38px;
-
     color: #171717;
-
     margin: 0 0 15px;
 }
 
 .booking-heading p:last-child {
     color: #555;
-
     line-height: 1.6;
-
     margin: 0;
 }
-
 
 /* ================= BOOKING FORM ================= */
 
 #bookingForm {
     background-color: #F6F2EA;
-
     max-width: 800px;
-
     margin: auto;
-
     padding: 35px;
-
     display: grid;
-
     grid-template-columns: 1fr 1fr;
-
     gap: 22px;
-
     border-radius: 8px;
-
     border: 1px solid #D0C9BF;
-
-    box-shadow:
-        0 8px 25px rgba(23, 23, 23, 0.08);
-
+    box-shadow: 0 8px 25px rgba(23, 23, 23, 0.08);
     box-sizing: border-box;
 }
-
 
 /* ================= FORM GROUP ================= */
 
 .form-group {
     display: flex;
-
     flex-direction: column;
-
     text-align: left;
 }
 
 .form-group label {
     font-size: 14px;
-
     font-weight: bold;
-
     color: #171717;
-
     margin-bottom: 8px;
 }
-
 
 /* ================= INPUTS ================= */
 
@@ -367,21 +284,13 @@ button:hover {
 #bookingForm select,
 #bookingForm textarea {
     width: 100%;
-
     box-sizing: border-box;
-
     padding: 13px 14px;
-
     border: 1px solid #C9C1B7;
-
     border-radius: 4px;
-
     background-color: white;
-
-    font-family: Arial, sans-serif;
-
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
     font-size: 14px;
-
     outline: none;
 }
 
@@ -391,12 +300,10 @@ button:hover {
     border-color: #B86F55;
 }
 
-
 /* ================= MESSAGE ================= */
 
 #bookingForm textarea {
     height: 110px;
-
     resize: vertical;
 }
 
@@ -404,14 +311,11 @@ button:hover {
     grid-column: 1 / 3;
 }
 
-
 /* ================= SUBMIT BUTTON ================= */
 
 .booking-submit {
     grid-column: 1 / 3;
-
     text-align: center;
-
     margin-top: 5px;
 }
 
@@ -419,17 +323,13 @@ button:hover {
     min-width: 180px;
 }
 
-
 /* ================= SUCCESS MESSAGE ================= */
 
 #bookingMessage {
     color: #B86F55;
-
     font-weight: bold;
-
     margin-top: 20px;
 }
-
 
 /* ================= ABOUT ================= */
 
@@ -439,39 +339,27 @@ button:hover {
 
 .about-container {
     max-width: 1100px;
-
     margin: auto;
-
     display: grid;
-
     grid-template-columns: 1fr 1fr;
-
     gap: 50px;
-
     align-items: center;
 }
-
 
 /* ================= ABOUT IMAGE ================= */
 
 .about-image {
     height: 400px;
-
     overflow: hidden;
-
     border-radius: 8px;
 }
 
 .about-image img {
     width: 100%;
-
     height: 100%;
-
     object-fit: cover;
-
     display: block;
 }
-
 
 /* ================= ABOUT CONTENT ================= */
 
@@ -481,28 +369,22 @@ button:hover {
 
 .about-small {
     color: #D8C7A3;
-
     font-size: 13px;
-
     letter-spacing: 2px;
-
     font-weight: bold;
 }
 
 .about-content h2 {
     color: #171717;
-
+    font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 36px;
-
     line-height: 1.2;
-
     margin: 15px 0 20px;
 }
 
 .about-content p {
     line-height: 1.7;
 }
-
 
 /* ================= ABOUT POINTS ================= */
 
@@ -512,26 +394,21 @@ button:hover {
 
 .about-points p {
     margin: 8px 0;
-
     font-weight: bold;
-
     color: #B86F55;
 }
-
 
 /* ================= SERVICES ================= */
 
 .services {
     background-color: #DDD7CE;
-
     text-align: center;
 }
 
 .services h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 32px;
-
     color: #171717;
-
     margin-bottom: 10px;
 }
 
@@ -539,107 +416,75 @@ button:hover {
     margin-bottom: 35px;
 }
 
-
 /* ================= SERVICE CONTAINER ================= */
 
 .service-container {
     max-width: 1100px;
-
     margin: auto;
-
     display: grid;
-
     grid-template-columns: repeat(3, 1fr);
-
     gap: 20px;
 }
-
 
 /* ================= SERVICE CARD ================= */
 
 .service-card {
     background-color: #F6F2EA;
-
     color: #252525;
-
     padding: 30px 25px;
-
     border: 1px solid #D0C9BF;
-
     border-radius: 8px;
-
     transition: 0.3s;
-
     cursor: pointer;
 }
-
 
 /* ================= SERVICE ARROW ================= */
 
 .service-icon {
     width: 42px;
-
     height: 42px;
-
     margin: 0 auto 20px;
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     color: #B86F55;
-
     font-size: 30px;
-
     font-weight: normal;
-
     line-height: 1;
 }
-
 
 /* ================= SERVICE HEADING ================= */
 
 .service-card h3 {
     color: #171717;
-
     margin-bottom: 10px;
 }
-
 
 /* ================= SERVICE DESCRIPTION ================= */
 
 .service-card p {
     line-height: 1.6;
-
     margin: 0;
 }
-
 
 /* ================= SERVICE HOVER EFFECT ================= */
 
 .service-card:hover {
     transform: translateY(-6px);
-
-    box-shadow:
-        0 10px 25px rgba(23, 23, 23, 0.15);
+    box-shadow: 0 10px 25px rgba(23, 23, 23, 0.15);
 }
-
 
 /* ================= PORTFOLIO ================= */
 
 .portfolio {
     background-color: #F6F2EA;
-
     text-align: center;
 }
 
 .portfolio h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 32px;
-
     color: #171717;
-
     margin-bottom: 10px;
 }
 
@@ -649,158 +494,114 @@ button:hover {
 
 .portfolio-grid {
     display: grid;
-
     grid-template-columns: repeat(3, 1fr);
-
     gap: 20px;
-
     max-width: 1000px;
-
     margin: auto;
 }
 
 .portfolio-item {
     height: 280px;
-
     overflow: hidden;
-
     border-radius: 8px;
-
     background-color: #DDD7CE;
 }
 
 .portfolio-item img {
     width: 100%;
-
     height: 100%;
-
     object-fit: cover;
-
     display: block;
-
-    cursor: pointer;
+    cursor: zoom-in;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
+.portfolio-item:hover img {
+    transform: scale(1.06);
+}
 
 /* ================= FOOTER ================= */
 
 footer {
     background-color: #171717;
-
     color: #F6F2EA;
-
     padding: 50px 10% 20px;
 }
 
-
 .footer-container {
     max-width: 1100px;
-
     margin: auto;
-
     display: grid;
-
     grid-template-columns: 1fr 1fr 1.3fr;
-
     gap: 50px;
 }
 
-
 .footer-container h2 {
     color: #F6F2EA;
-
+    font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 26px;
-
     margin-top: 0;
-
     margin-bottom: 15px;
 }
-
 
 .footer-container h3 {
     color: #D8C7A3;
-
+    font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 18px;
-
     margin-top: 0;
-
     margin-bottom: 15px;
 }
 
-
 .footer-container p {
     color: #D8D3CC;
-
     line-height: 1.7;
-
     margin: 8px 0;
 }
 
-
 .footer-container a {
     color: #F6F2EA;
-
     text-decoration: none;
 }
-
 
 .footer-container a:hover {
     color: #D8C7A3;
 }
 
-
 .footer-location p {
     line-height: 1.6;
 }
 
-
 .map-link {
     display: inline-block;
-
     margin-top: 10px;
-
     color: #D8C7A3 !important;
-
     font-weight: bold;
 }
-
 
 /* ================= FOOTER BOTTOM ================= */
 
 .footer-bottom {
     max-width: 1100px;
-
     margin: 35px auto 0;
-
     padding-top: 20px;
-
     border-top: 1px solid #3A3632;
-
     text-align: center;
 }
 
-
 .footer-bottom p {
     margin: 0;
-
     color: #AAA39B;
-
     font-size: 14px;
 }
-
 
 /* ================= FOOTER ARROWS ================= */
 
 .footer-arrow {
     display: inline-block;
-
     margin-right: 6px;
-
     color: #D8C7A3;
-
     font-weight: bold;
 }
-
 
 /* ================= MOBILE ================= */
 
@@ -808,7 +609,6 @@ footer {
 
     .hero {
         min-height: 500px;
-
         padding: 60px 8%;
     }
 
@@ -830,10 +630,8 @@ footer {
 
     nav a {
         margin: 0 5px;
-
         font-size: 13px;
     }
-
 
     /* ================= MOBILE HERO ================= */
 
@@ -855,10 +653,8 @@ footer {
 
     .hero-small {
         font-size: 14px;
-
         letter-spacing: 3px;
     }
-
 
     /* ================= ABOUT ================= */
 
@@ -874,23 +670,18 @@ footer {
         text-align: center;
     }
 
-
     /* ================= SERVICES ================= */
 
     .service-container {
         grid-template-columns: 1fr 1fr !important;
-
         gap: 15px;
     }
 
     .service-card {
         width: auto;
-
         max-width: 100%;
-
         padding: 25px 15px;
     }
-
 
     /* ================= PORTFOLIO ================= */
 
@@ -902,12 +693,10 @@ footer {
         height: 250px;
     }
 
-
     /* ================= BOOKING ================= */
 
     #bookingForm {
         grid-template-columns: 1fr;
-
         padding: 25px;
     }
 
@@ -920,7 +709,6 @@ footer {
         font-size: 30px;
     }
 
-
     /* ================= FOOTER ================= */
 
     footer {
@@ -929,85 +717,56 @@ footer {
 
     .footer-container {
         grid-template-columns: 1fr;
-
         gap: 30px;
-
         text-align: center;
     }
 
     .footer-location p {
         text-align: center;
     }
-
 }
-
 
 /* ================= FULL SCREEN IMAGE VIEWER ================= */
 
 .image-modal {
     display: none;
-
     position: fixed;
-
     top: 0;
     left: 0;
-
     width: 100vw;
     height: 100vh;
-
     background: rgba(0, 0, 0, 0.95);
-
     z-index: 9999;
-
     justify-content: center;
-
     align-items: center;
-
     overflow: hidden;
 }
-
 
 /* ================= FULL PHOTO ================= */
 
 .image-modal img {
     max-width: 95vw;
-
     max-height: 95vh;
-
     width: auto;
-
     height: auto;
-
     object-fit: contain;
-
     cursor: zoom-in;
-
     transition: transform 0.3s ease;
 }
-
 
 /* ================= CLOSE BUTTON ================= */
 
 .image-modal::before {
     content: "×";
-
     position: absolute;
-
     top: 15px;
-
     right: 25px;
-
     color: white;
-
     font-size: 40px;
-
     font-weight: bold;
-
     cursor: pointer;
-
     z-index: 10000;
 }
-
 
 /* =========================================================
    ADMIN PAGE
@@ -1015,33 +774,25 @@ footer {
 
 .admin-page {
     max-width: 1200px;
-
     margin: 60px auto;
-
     padding: 40px;
-
     background: #ffffff;
-
     border-radius: 15px;
-
-    box-shadow:
-        0 8px 30px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
 }
 
 .admin-page h1 {
     margin-bottom: 35px;
-
+    font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 36px;
 }
 
 .admin-page h2 {
     margin-top: 30px;
-
     margin-bottom: 20px;
-
+    font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 24px;
 }
-
 
 /* =========================================================
    OFFLINE BOOKING FORM
@@ -1049,17 +800,11 @@ footer {
 
 #offlineBookingForm {
     display: grid;
-
     grid-template-columns: repeat(2, 1fr);
-
     gap: 16px;
-
     padding: 25px;
-
     background: #f8f5f0;
-
     border-radius: 12px;
-
     margin-bottom: 15px;
 }
 
@@ -1067,23 +812,17 @@ footer {
 #offlineBookingForm select,
 #offlineBookingForm textarea {
     width: 100%;
-
     padding: 13px 15px;
-
     border: 1px solid #d8d2ca;
-
     border-radius: 8px;
-
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
     font-size: 15px;
-
     background: #ffffff;
-
     box-sizing: border-box;
 }
 
 #offlineBookingForm textarea {
     min-height: 90px;
-
     resize: vertical;
 }
 
@@ -1091,13 +830,9 @@ footer {
 #offlineBookingForm select:focus,
 #offlineBookingForm textarea:focus {
     outline: none;
-
     border-color: #b96f52;
-
-    box-shadow:
-        0 0 0 2px rgba(185, 111, 82, 0.12);
+    box-shadow: 0 0 0 2px rgba(185, 111, 82, 0.12);
 }
-
 
 /* =========================================================
    OFFLINE BOOKING BUTTON
@@ -1105,19 +840,13 @@ footer {
 
 #offlineBookingForm button {
     padding: 13px 20px;
-
     border: none;
-
     border-radius: 8px;
-
     background: #b96f52;
-
     color: white;
-
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
     font-size: 15px;
-
     font-weight: 600;
-
     cursor: pointer;
 }
 
@@ -1125,17 +854,14 @@ footer {
     opacity: 0.9;
 }
 
-
 /* =========================================================
    BOOKING MESSAGE
    ========================================================= */
 
 #offlineBookingMessage {
     font-weight: 600;
-
     margin-bottom: 25px;
 }
-
 
 /* =========================================================
    BOOKINGS TABLE
@@ -1147,38 +873,28 @@ footer {
 
 #bookingList table {
     width: 100%;
-
     border-collapse: collapse;
-
     background: #ffffff;
-
     margin-top: 10px;
 }
 
 #bookingList th {
     background: #2f2a26;
-
     color: #ffffff;
-
     padding: 14px;
-
     text-align: left;
-
     font-size: 14px;
 }
 
 #bookingList td {
     padding: 13px 14px;
-
     border-bottom: 1px solid #e5e0da;
-
     font-size: 14px;
 }
 
 #bookingList tr:hover {
     background: #faf7f3;
 }
-
 
 /* =========================================================
    ADMIN MOBILE RESPONSIVE
@@ -1188,7 +904,6 @@ footer {
 
     .admin-page {
         margin: 20px;
-
         padding: 25px;
     }
 
@@ -1199,12 +914,11 @@ footer {
     #offlineBookingForm {
         grid-template-columns: 1fr;
     }
-
 }
 
 /* =================================
    SERVICE GALLERY
-================================= */
+   ================================= */
 
 #galleryContainer {
     display: grid;
@@ -1227,10 +941,9 @@ footer {
     transform: scale(1.03);
 }
 
-
 /* =================================
    FULL SCREEN IMAGE VIEWER
-================================= */
+   ================================= */
 
 #imageModal {
     display: none;
@@ -1241,11 +954,9 @@ footer {
     width: 100%;
     height: 100%;
     background: rgba(0, 0, 0, 0.92);
-
     align-items: center;
     justify-content: center;
 }
-
 
 /* Full original image */
 
@@ -1256,8 +967,9 @@ footer {
     height: auto;
     object-fit: contain;
     border-radius: 5px;
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
 }
-
 
 /* Close button */
 
@@ -1265,52 +977,40 @@ footer {
     position: absolute;
     top: 20px;
     right: 30px;
-
     background: none;
     border: none;
-
     color: white;
     font-size: 40px;
-
     cursor: pointer;
 }
-
 
 /* Previous button */
 
 .gallery-prev {
     position: absolute;
     left: 25px;
-
     background: none;
     border: none;
-
     color: white;
     font-size: 40px;
-
     cursor: pointer;
 }
-
 
 /* Next button */
 
 .gallery-next {
     position: absolute;
     right: 25px;
-
     background: none;
     border: none;
-
     color: white;
     font-size: 40px;
-
     cursor: pointer;
 }
 
-
 /* =================================
    MOBILE
-================================= */
+   ================================= */
 
 @media (max-width: 768px) {
 
@@ -1327,9 +1027,7 @@ footer {
         max-width: 94%;
         max-height: 85%;
     }
-
 }
-
 
 @media (max-width: 500px) {
 
@@ -1355,7 +1053,6 @@ footer {
         right: 15px;
         font-size: 35px;
     }
-
 }
 
 /* ================= SERVICE PHOTO COLLECTION ================= */
@@ -1390,7 +1087,6 @@ footer {
     transform: scale(1.03);
 }
 
-
 /* ================= TABLET ================= */
 
 @media (max-width: 900px) {
@@ -1398,9 +1094,7 @@ footer {
     .service-gallery {
         columns: 3 220px;
     }
-
 }
-
 
 /* ================= MOBILE ================= */
 
@@ -1414,9 +1108,7 @@ footer {
     .gallery-item {
         margin-bottom: 8px;
     }
-
 }
-
 
 /* ================= SMALL MOBILE ================= */
 
@@ -1425,5 +1117,5 @@ footer {
     .service-gallery {
         columns: 1;
     }
-
 }
+

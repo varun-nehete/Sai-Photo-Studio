@@ -175,15 +175,17 @@ function openGalleryImage(index) {
     showGalleryImage();
 }
 
-
 function showGalleryImage() {
 
     const modalImage = document.getElementById("modalImage");
 
     modalImage.src = gallery.images[currentImage];
 
-}
+    // Reset zoom whenever an image changes
+    modalImage.style.transform = "scale(1)";
+    modalImage.style.transformOrigin = "center center";
 
+}
 
 // ===============================
 // NEXT IMAGE
@@ -249,7 +251,35 @@ modal.innerHTML = `
 `;
 
 document.body.appendChild(modal);
+// ================= MOUSE WHEEL ZOOM =================
 
+const modalImage = document.getElementById("modalImage");
+
+modalImage.addEventListener("wheel", function(event) {
+
+    event.preventDefault();
+
+    let zoom = parseFloat(
+        this.style.transform.replace("scale(", "").replace(")", "")
+    ) || 1;
+
+    if (event.deltaY < 0) {
+        zoom += 0.2;
+    } else {
+        zoom -= 0.2;
+    }
+
+    zoom = Math.max(1, Math.min(4, zoom));
+
+    const rect = this.getBoundingClientRect();
+
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+
+    this.style.transformOrigin = `${x}% ${y}%`;
+    this.style.transform = `scale(${zoom})`;
+
+}, { passive: false });
 
 // ===============================
 // CLOSE USING ESC KEY
