@@ -1,3 +1,4 @@
+
 package com.saiphoto.backend.controller;
 
 import com.saiphoto.backend.model.Booking;
@@ -18,13 +19,11 @@ public class BookingController {
 
     private final BookingRepository bookingRepository;
 
-
     public BookingController(
             BookingRepository bookingRepository
     ) {
         this.bookingRepository = bookingRepository;
     }
-
 
     // ================= CREATE BOOKING =================
 
@@ -34,30 +33,42 @@ public class BookingController {
     ) {
 
         // Check if photographer is already busy
-        // at this date and time
+        // Ignore bookings that have been cancelled
 
         boolean alreadyBooked =
                 bookingRepository
-                        .existsByBookingDateAndStartTime(
+                        .existsByBookingDateAndStartTimeAndStatusNot(
                                 booking.getBookingDate(),
-                                booking.getStartTime()
+                                booking.getStartTime(),
+                                "CANCELLED"
                         );
-
 
         if (alreadyBooked) {
 
-            throw new ResponseStatusException(
+            throw new ResponseStatucdsException(
                     HttpStatus.CONFLICT,
                     "This time slot is already booked."
             );
         }
 
+        // Set default booking type if not provided
+
+        if (booking.getBookingType() == null ||
+                booking.getBookingType().trim().isEmpty()) {
+            booking.setBookingType("ONLINE");
+        }
+
+        // Set default booking status if not provided
+
+        if (booking.getStatus() == null ||
+                booking.getStatus().trim().isEmpty()) {
+            booking.setStatus("BOOKED");
+        }
 
         // Save booking
 
         return bookingRepository.save(booking);
     }
-
 
     // ================= GET ALL BOOKINGS =================
 
@@ -66,7 +77,6 @@ public class BookingController {
 
         return bookingRepository.findAll();
     }
-
 
     // ================= CANCEL BOOKING =================
 
@@ -84,17 +94,14 @@ public class BookingController {
                                 )
                         );
 
-
         // Change booking status
 
         booking.setStatus("CANCELLED");
-
 
         // Save updated booking
 
         return bookingRepository.save(booking);
     }
-
 
     // ================= CHECK AVAILABILITY =================
 
@@ -107,21 +114,17 @@ public class BookingController {
         LocalDate bookingDate =
                 LocalDate.parse(date);
 
-
-        // Get ALL bookings on this date.
-        // Service is intentionally NOT used here.
+        // Get all bookings on this date
 
         List<Booking> bookings =
                 bookingRepository.findByBookingDate(
                         bookingDate
                 );
 
-
         // Store times that are already occupied
 
         Set<LocalTime> bookedTimes =
                 new HashSet<>();
-
 
         for (Booking booking : bookings) {
 
@@ -140,13 +143,11 @@ public class BookingController {
             }
         }
 
-
         // Generate same 12 hourly slots
         // for every service
 
         List<Map<String, String>> slots =
                 generateSlots();
-
 
         // Mark occupied slots as Booked
 
@@ -156,7 +157,6 @@ public class BookingController {
                     LocalTime.parse(
                             slot.get("start")
                     );
-
 
             if (bookedTimes.contains(start)) {
 
@@ -174,10 +174,8 @@ public class BookingController {
             }
         }
 
-
         return slots;
     }
-
 
     // ================= GENERATE 12 HOURLY SLOTS =================
 
@@ -186,35 +184,29 @@ public class BookingController {
         List<Map<String, String>> slots =
                 new ArrayList<>();
 
-
         LocalTime current =
                 LocalTime.of(10, 0);
 
         LocalTime closing =
                 LocalTime.of(22, 0);
 
-
         while (current.isBefore(closing)) {
 
             LocalTime end =
                     current.plusHours(1);
 
-
             Map<String, String> slot =
                     new HashMap<>();
-
 
             slot.put(
                     "start",
                     current.toString()
             );
 
-
             slot.put(
                     "end",
                     end.toString()
             );
-
 
             slot.put(
                     "time",
@@ -227,14 +219,12 @@ public class BookingController {
                     )
             );
 
-
             slots.add(slot);
-
 
             current = end;
         }
 
-
         return slots;
     }
 }
+

@@ -1,3 +1,4 @@
+
 package com.saiphoto.backend.repository;
 
 import com.saiphoto.backend.model.Booking;
@@ -12,11 +13,19 @@ public interface BookingRepository extends JpaRepository<Booking, Integer> {
     // Get all bookings for a particular date
     List<Booking> findByBookingDate(LocalDate bookingDate);
 
-
     // Check whether the photographer is already booked
     // at the selected date and time
     boolean existsByBookingDateAndStartTime(
             LocalDate bookingDate,
             LocalTime startTime
     );
+
+    // Check whether the time slot is booked
+    // Ignore bookings with the specified status
+    boolean existsByBookingDateAndStartTimeAndStatusNot(
+            LocalDate bookingDate,
+            LocalTime startTime,
+            String status
+    );
 }
+
