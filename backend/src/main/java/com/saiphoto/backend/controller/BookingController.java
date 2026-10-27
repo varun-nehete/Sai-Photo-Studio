@@ -45,7 +45,7 @@ public class BookingController {
 
         if (alreadyBooked) {
 
-            throw new ResponseStatucdsException(
+            throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "This time slot is already booked."
             );
