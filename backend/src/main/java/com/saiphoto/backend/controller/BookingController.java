@@ -19,194 +19,116 @@ public class BookingController {
 
     private final BookingRepository bookingRepository;
 
-    public BookingController(
-            BookingRepository bookingRepository
-    ) {
+    public BookingController(BookingRepository bookingRepository) {
         this.bookingRepository = bookingRepository;
     }
 
-    // ================= CREATE BOOKING =================
-
+    // CREATE BOOKING
     @PostMapping
-    public Booking createBooking(
-            @RequestBody Booking booking
-    ) {
-
-        // Check if photographer is already busy
-        // Ignore bookings that have been cancelled
+    public Booking createBooking(@RequestBody Booking booking) {
 
         boolean alreadyBooked =
-                bookingRepository
-                        .existsByBookingDateAndStartTimeAndStatusNot(
-                                booking.getBookingDate(),
-                                booking.getStartTime(),
-                                "CANCELLED"
-                        );
+                bookingRepository.existsByBookingDateAndStartTimeAndStatusNot(
+                        booking.getBookingDate(),
+                        booking.getStartTime(),
+                        "CANCELLED"
+                );
 
         if (alreadyBooked) {
-
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "This time slot is already booked."
             );
         }
 
-        // Set default booking type if not provided
-
+        // Set default booking type
         if (booking.getBookingType() == null ||
                 booking.getBookingType().trim().isEmpty()) {
             booking.setBookingType("ONLINE");
         }
 
-        // Set default booking status if not provided
-
+        // Set default booking status
         if (booking.getStatus() == null ||
                 booking.getStatus().trim().isEmpty()) {
             booking.setStatus("BOOKED");
         }
 
-        // Save booking
-
         return bookingRepository.save(booking);
     }
 
-    // ================= GET ALL BOOKINGS =================
-
+    // GET ALL BOOKINGS
     @GetMapping
     public List<Booking> getAllBookings() {
-
         return bookingRepository.findAll();
     }
 
-    // ================= CANCEL BOOKING =================
-
+    // CANCEL BOOKING
     @PutMapping("/{id}/cancel")
-    public Booking cancelBooking(
-            @PathVariable int id
-    ) {
+    public Booking cancelBooking(@PathVariable int id) {
 
-        Booking booking =
-                bookingRepository.findById(id)
-                        .orElseThrow(() ->
-                                new ResponseStatusException(
-                                        HttpStatus.NOT_FOUND,
-                                        "Booking not found."
-                                )
-                        );
-
-        // Change booking status
+        Booking booking = bookingRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Booking not found."
+                ));
 
         booking.setStatus("CANCELLED");
-
-        // Save updated booking
 
         return bookingRepository.save(booking);
     }
 
-    // ================= CHECK AVAILABILITY =================
-
+    // CHECK AVAILABILITY
     @GetMapping("/availability")
     public List<Map<String, String>> getAvailability(
             @RequestParam String service,
-            @RequestParam String date
-    ) {
+            @RequestParam String date) {
 
-        LocalDate bookingDate =
-                LocalDate.parse(date);
-
-        // Get all bookings on this date
+        LocalDate bookingDate = LocalDate.parse(date);
 
         List<Booking> bookings =
-                bookingRepository.findByBookingDate(
-                        bookingDate
-                );
+                bookingRepository.findByBookingDate(bookingDate);
 
-        // Store times that are already occupied
-
-        Set<LocalTime> bookedTimes =
-                new HashSet<>();
+        Set<LocalTime> bookedTimes = new HashSet<>();
 
         for (Booking booking : bookings) {
+            if (booking.getStartTime() != null &&
+                    !"CANCELLED".equalsIgnoreCase(booking.getStatus())) {
 
-            // Cancelled bookings should not block the slot
-
-            if (
-                    booking.getStartTime() != null &&
-                    !"CANCELLED".equalsIgnoreCase(
-                            booking.getStatus()
-                    )
-            ) {
-
-                bookedTimes.add(
-                        booking.getStartTime()
-                );
+                bookedTimes.add(booking.getStartTime());
             }
         }
 
-        // Generate same 12 hourly slots
-        // for every service
-
-        List<Map<String, String>> slots =
-                generateSlots();
-
-        // Mark occupied slots as Booked
+        List<Map<String, String>> slots = generateSlots();
 
         for (Map<String, String> slot : slots) {
-
-            LocalTime start =
-                    LocalTime.parse(
-                            slot.get("start")
-                    );
+            LocalTime start = LocalTime.parse(slot.get("start"));
 
             if (bookedTimes.contains(start)) {
-
-                slot.put(
-                        "status",
-                        "Booked"
-                );
-
+                slot.put("status", "Booked");
             } else {
-
-                slot.put(
-                        "status",
-                        "Available"
-                );
+                slot.put("status", "Available");
             }
         }
 
         return slots;
     }
 
-    // ================= GENERATE 12 HOURLY SLOTS =================
-
+    // GENERATE HOURLY SLOTS FROM 10 AM TO 10 PM
     private List<Map<String, String>> generateSlots() {
 
-        List<Map<String, String>> slots =
-                new ArrayList<>();
+        List<Map<String, String>> slots = new ArrayList<>();
 
-        LocalTime current =
-                LocalTime.of(10, 0);
-
-        LocalTime closing =
-                LocalTime.of(22, 0);
+        LocalTime current = LocalTime.of(10, 0);
+        LocalTime closing = LocalTime.of(22, 0);
 
         while (current.isBefore(closing)) {
 
-            LocalTime end =
-                    current.plusHours(1);
+            LocalTime end = current.plusHours(1);
 
-            Map<String, String> slot =
-                    new HashMap<>();
+            Map<String, String> slot = new HashMap<>();
 
-            slot.put(
-                    "start",
-                    current.toString()
-            );
-
-            slot.put(
-                    "end",
-                    end.toString()
-            );
+            slot.put("start", current.toString());
+            slot.put("end", end.toString());
 
             slot.put(
                     "time",
@@ -220,11 +142,9 @@ public class BookingController {
             );
 
             slots.add(slot);
-
             current = end;
         }
 
         return slots;
     }
 }
-
