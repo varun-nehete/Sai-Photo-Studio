@@ -499,7 +499,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const response =
                 await fetch(
-                    `http://localhost:8080/api/bookings/availability?service=${encodeURIComponent(service)}&date=${date}`
+                   `https://sai-photo-studio-backend.onrender.com/api/bookings/availability?service=${encodeURIComponent(service)}&date=${date}`
                 );
 
 
@@ -794,7 +794,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     const response =
                         await fetch(
-                            "http://localhost:8080/api/bookings",
+                          "https://sai-photo-studio-backend.onrender.com/api/bookings",
                             {
                                 method: "POST",
 
