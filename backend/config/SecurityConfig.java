@@ -26,8 +26,8 @@ public class SecurityConfig {
             throws Exception {
 
         http
-            .cors(Customizer.withDefaults())
-            .csrf(csrf -> csrf.disable())
+           .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+.csrf(csrf -> csrf.disable())
           .authorizeHttpRequests(auth -> auth
     .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
     .requestMatchers(HttpMethod.POST, "/api/bookings").permitAll()
