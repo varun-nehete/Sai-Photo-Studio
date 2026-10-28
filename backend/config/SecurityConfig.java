@@ -26,17 +26,17 @@ public class SecurityConfig {
             throws Exception {
 
         http
-           .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-.csrf(csrf -> csrf.disable())
-          .authorizeHttpRequests(auth -> auth
-    .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-    .requestMatchers(HttpMethod.POST, "/api/bookings").permitAll()
-    .requestMatchers(HttpMethod.GET, "/api/bookings/availability").permitAll()
-    .requestMatchers(HttpMethod.POST, "/api/bookings/offline").hasRole("ADMIN")
-    .requestMatchers(HttpMethod.GET, "/api/bookings").hasRole("ADMIN")
-    .requestMatchers(HttpMethod.PUT, "/api/bookings/*/cancel").hasRole("ADMIN")
-    .anyRequest().authenticated()
-)
+            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+            .csrf(csrf -> csrf.disable())
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/bookings").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/bookings/availability").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/bookings/offline").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.GET, "/api/bookings").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/api/bookings/*/cancel").hasRole("ADMIN")
+                .anyRequest().authenticated()
+            )
             .httpBasic(Customizer.withDefaults());
 
         return http.build();
@@ -87,6 +87,7 @@ public class SecurityConfig {
         );
 
         configuration.setAllowCredentials(true);
+        configuration.setMaxAge(3600L);
 
         UrlBasedCorsConfigurationSource source =
             new UrlBasedCorsConfigurationSource();
