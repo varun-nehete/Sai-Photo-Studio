@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Send booking to Spring Boot
 
-        fetch("http://https://sai-photo-studio-backend.onrender.com/api/bookings", {
+        fetch("https://sai-photo-studio-backend.onrender.com/api/bookings", {
 
             method: "POST",
 
@@ -143,7 +143,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function loadBookings() {
 
-        fetch("http://https://sai-photo-studio-backend.onrender.com/api/bookings")
+        fetch("https://sai-photo-studio-backend.onrender.com/api/bookings")
 
             .then(response => response.json())
 
@@ -264,7 +264,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         fetch(
-            `http://https://sai-photo-studio-backend.onrender.com/api/bookings/${bookingId}/cancel`,
+            `https://sai-photo-studio-backend.onrender.com/api/bookings/${bookingId}/cancel`,
             {
                 method: "PUT"
             }
