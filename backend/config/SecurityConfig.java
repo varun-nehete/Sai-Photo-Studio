@@ -21,26 +21,27 @@ import java.util.List;
 @Configuration
 public class SecurityConfig {
 
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http)
-            throws Exception {
+   
+@Bean
+public SecurityFilterChain securityFilterChain(HttpSecurity http)
+        throws Exception {
 
-        http
-            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-            .csrf(csrf -> csrf.disable())
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/bookings").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/bookings/availability").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/bookings/offline").hasRole("ADMIN")
-                .requestMatchers(HttpMethod.GET, "/api/bookings").hasRole("ADMIN")
-                .requestMatchers(HttpMethod.PUT, "/api/bookings/*/cancel").hasRole("ADMIN")
-                .anyRequest().authenticated()
-            )
-            .httpBasic(Customizer.withDefaults());
+    http
+        .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+        .csrf(csrf -> csrf.disable())
+        .authorizeHttpRequests(auth -> auth
+            .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+            .requestMatchers(HttpMethod.POST, "/api/bookings").permitAll()
+            .requestMatchers(HttpMethod.GET, "/api/bookings/availability").permitAll()
+            .requestMatchers(HttpMethod.POST, "/api/bookings/offline").hasRole("ADMIN")
+            .requestMatchers(HttpMethod.GET, "/api/bookings").hasRole("ADMIN")
+            .requestMatchers(HttpMethod.PUT, "/api/bookings/*/cancel").hasRole("ADMIN")
+            .anyRequest().authenticated()
+        )
+        .httpBasic(Customizer.withDefaults());
 
-        return http.build();
-    }
+    return http.build();
+}
 
     @Bean
     public UserDetailsService userDetailsService(
