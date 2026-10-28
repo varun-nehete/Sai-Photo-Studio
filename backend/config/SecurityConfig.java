@@ -70,8 +70,8 @@ public SecurityFilterChain securityFilterChain(HttpSecurity http)
         return new BCryptPasswordEncoder();
     }
 
-    @Bean
-    public CorsConfigurationSource corsConfigurationSource() {
+   @Bean(name = "corsConfigurationSource")
+public CorsConfigurationSource corsConfigurationSource() {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
@@ -82,10 +82,7 @@ public SecurityFilterChain securityFilterChain(HttpSecurity http)
         configuration.setAllowedMethods(
             List.of("GET", "POST", "PUT", "OPTIONS")
         );
-
-        configuration.setAllowedHeaders(
-            List.of("Authorization", "Content-Type")
-        );
+        configuration.setAllowedHeaders(List.of("*"));
 
         configuration.setAllowCredentials(true);
         configuration.setMaxAge(3600L);
