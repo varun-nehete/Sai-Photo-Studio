@@ -1,171 +1,130 @@
+
 document.addEventListener("DOMContentLoaded", function () {
+    const API = "https://sai-photo-studio-backend.onrender.com/api/bookings";
 
-    // ================= LOAD ALL BOOKINGS =================
+    const loginSection = document.getElementById("adminLogin");
+    const adminContent = document.getElementById("adminContent");
+    const loginForm = document.getElementById("loginForm");
+    const loginMessage = document.getElementById("loginMessage");
 
-    loadBookings();
+    const offlineForm = document.getElementById("offlineBookingForm");
+    const bookingList = document.getElementById("bookingList");
+    const offlineMessage = document.getElementById("offlineBookingMessage");
+    const dateInput = document.getElementById("offlineDate");
 
+    // Keep credentials in memory only while this page is open.
+    let authHeader = "";
 
-    // ================= OFFLINE BOOKING =================
+    // Prevent past booking dates.
+    function setMinimumDate() {
+        if (!dateInput) return;
 
-    const offlineForm =
-        document.getElementById("offlineBookingForm");
+        const now = new Date();
+        dateInput.min = [
+            now.getFullYear(),
+            String(now.getMonth() + 1).padStart(2, "0"),
+            String(now.getDate()).padStart(2, "0")
+        ].join("-");
+    }
 
+    setMinimumDate();
 
-    offlineForm.addEventListener("submit", function (event) {
+    // Escape HTML before displaying booking data.
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[character]);
+    }
 
-        event.preventDefault();
+    // Add admin authentication to protected requests.
+    async function authenticatedFetch(url, options = {}) {
+        if (!authHeader) {
+            throw new Error("Please log in again.");
+        }
 
-
-        // Get form values
-
-       const name =
-    document.getElementById("offlineName").value.trim();
-
-       const phone =
-    document.getElementById("offlinePhone").value.trim();
-
-       const offlineBookingMessage =
-    document.getElementById("offlineBookingMessage");
-
-       if (!/^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/.test(name)) {
-    offlineBookingMessage.innerText =
-        "Enter a valid name using letters, spaces, hyphens, or apostrophes.";
-    return;
-}
-
-       if (!/^[0-9]{10}$/.test(phone)) {
-    offlineBookingMessage.innerText =
-        "Phone number must contain exactly 10 digits.";
-    return;
-}
-        const service =
-            document.getElementById("offlineService").value;
-
-        const date =
-            document.getElementById("offlineDate").value;
-
-        const timeSlot =
-            document.getElementById("offlineTimeSlot").value;
-
-        const message =
-            document.getElementById("offlineMessage").value;
-
-
-        // Convert time slot into start and end time
-
-        const times =
-            timeSlot.split(" - ");
-
-        const startTime =
-            times[0] + ":00";
-
-        const endTime =
-            times[1] + ":00";
-
-
-        // Create booking object
-
-        const booking = {
-
-            name: name,
-
-            phone: phone,
-
-            service: service,
-
-            bookingDate: date,
-
-            startTime: startTime,
-
-            endTime: endTime,
-
-            timeSlot: timeSlot,
-
-            message: message,
-
-            bookingType: "OFFLINE",
-
-            status: "BOOKED"
+        const headers = {
+            ...(options.headers || {}),
+            Authorization: authHeader
         };
 
+        return fetch(url, {
+            ...options,
+            headers
+        });
+    }
 
-        // Send booking to Spring Boot
+    // Admin login.
+    loginForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
 
-        fetch("https://sai-photo-studio-backend.onrender.com/api/bookings", {
+        const username =
+            document.getElementById("adminUsername").value.trim();
+        const password =
+            document.getElementById("adminPassword").value;
 
-            method: "POST",
+        if (!username || !password) {
+            loginMessage.innerText = "Enter your username and password.";
+            return;
+        }
 
-            headers: {
-                "Content-Type": "application/json"
-            },
+        // Supports ordinary ASCII credentials.
+        authHeader = "Basic " + btoa(username + ":" + password);
+        loginMessage.innerText = "Checking login...";
 
-            body: JSON.stringify(booking)
-
-        })
-
-        .then(response => {
-
-            if (!response.ok) {
-
-                if (response.status === 409) {
-
-                    throw new Error(
-                        "This time slot is already booked."
-                    );
+        try {
+            const response = await fetch(API, {
+                headers: {
+                    Authorization: authHeader
                 }
+            });
 
-                throw new Error(
-                    "Failed to add offline booking."
-                );
+            if (response.status === 401 || response.status === 403) {
+                authHeader = "";
+                throw new Error("Incorrect username or password.");
             }
 
-            return response.json();
-        })
+            if (!response.ok) {
+                authHeader = "";
+                throw new Error("Unable to verify login. Please try again.");
+            }
 
-        .then(data => {
+            loginSection.style.display = "none";
+            adminContent.style.display = "block";
+            document.getElementById("adminPassword").value = "";
 
-            document.getElementById(
-                "offlineBookingMessage"
-            ).innerText =
-                "Offline booking added successfully!";
-
-
-            // Clear form
-
-            offlineForm.reset();
-
-
-            // Refresh booking table
-
-            loadBookings();
-
-        })
-
-        .catch(error => {
-
-            document.getElementById(
-                "offlineBookingMessage"
-            ).innerText =
-                error.message;
-
-        });
-
+            await loadBookings();
+        } catch (error) {
+            authHeader = "";
+            loginMessage.innerText =
+                error.message || "Login failed. Please try again.";
+        }
     });
 
+    // Load and display bookings. Requires admin authentication.
+    async function loadBookings() {
+        try {
+            bookingList.innerText = "Loading bookings...";
 
-    // ================= LOAD BOOKINGS FUNCTION =================
+            const response = await authenticatedFetch(API);
 
-    function loadBookings() {
+            if (response.status === 401 || response.status === 403) {
+                logout();
+                throw new Error("Your login has expired. Please log in again.");
+            }
 
-        fetch("https://sai-photo-studio-backend.onrender.com/api/bookings")
+            if (!response.ok) {
+                throw new Error("Unable to load bookings. Please try again.");
+            }
 
-            .then(response => response.json())
+            const bookings = await response.json();
 
-            .then(bookings => {
-
-                let table = `
-                    <table border="1" cellpadding="10">
-
+            let table = `
+                <table border="1" cellpadding="10">
+                    <thead>
                         <tr>
                             <th>ID</th>
                             <th>Name</th>
@@ -178,149 +137,190 @@ document.addEventListener("DOMContentLoaded", function () {
                             <th>Message</th>
                             <th>Action</th>
                         </tr>
-                `;
+                    </thead>
+                    <tbody>`;
 
+            bookings.forEach(booking => {
+                const isCancelled =
+                    String(booking.status).toUpperCase() === "CANCELLED";
 
-                bookings.forEach(booking => {
-
-                    const isCancelled =
-                        booking.status === "CANCELLED";
-
-
-                    table += `
-                        <tr>
-
-                            <td>${booking.id}</td>
-
-                            <td>${booking.name}</td>
-
-                            <td>${booking.phone}</td>
-
-                            <td>${booking.service}</td>
-
-                            <td>${booking.bookingDate}</td>
-
-                            <td>${booking.timeSlot}</td>
-
-                            <td>${booking.bookingType || "ONLINE"}</td>
-
-                            <td>${booking.status || "BOOKED"}</td>
-
-                            <td>${booking.message || "No message"}</td>
-
-                            <td>
-                                ${
-                                    isCancelled
+                table += `
+                    <tr>
+                        <td>${escapeHTML(booking.id)}</td>
+                        <td>${escapeHTML(booking.name)}</td>
+                        <td>${escapeHTML(booking.phone)}</td>
+                        <td>${escapeHTML(booking.service)}</td>
+                        <td>${escapeHTML(booking.bookingDate)}</td>
+                        <td>${escapeHTML(booking.timeSlot)}</td>
+                        <td>${escapeHTML(booking.bookingType || "ONLINE")}</td>
+                        <td>${escapeHTML(booking.status || "BOOKED")}</td>
+                        <td>${escapeHTML(booking.message || "No message")}</td>
+                        <td>
+                            ${
+                                isCancelled
                                     ? "Cancelled"
-                                    : `<button onclick="cancelBooking(${booking.id})">
-                                            Cancel
+                                    : `<button type="button"
+                                        onclick="cancelBooking(${Number(booking.id)})">
+                                        Cancel
                                        </button>`
-                                }
-                            </td>
-
-                        </tr>
-                    `;
-
-                });
-
-
-                table += "</table>";
-
-
-                document.getElementById(
-                    "bookingList"
-                ).innerHTML = table;
-
-            })
-
-            .catch(error => {
-
-                document.getElementById(
-                    "bookingList"
-                ).innerText =
-                    "Unable to load bookings.";
-
-                console.error(error);
-
+                            }
+                        </td>
+                    </tr>`;
             });
 
+            table += "</tbody></table>";
+            bookingList.innerHTML = table;
+
+            if (bookings.length === 0) {
+                bookingList.innerText = "No bookings found.";
+            }
+        } catch (error) {
+            bookingList.innerText = error.message;
+            console.error(error);
+        }
     }
 
+    // Log out and hide admin information.
+    function logout() {
+        authHeader = "";
 
-    // ================= PREVENT PAST DATE =================
+        if (adminContent) adminContent.style.display = "none";
+        if (loginSection) loginSection.style.display = "block";
 
-    const dateInput =
-        document.getElementById("offlineDate");
+        if (loginMessage) {
+            loginMessage.innerText = "Please log in again.";
+        }
+    }
 
+    // Create an offline booking. This endpoint requires ADMIN authentication.
+    offlineForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
 
-    const today =
-        new Date().toISOString().split("T")[0];
+        const name =
+            document.getElementById("offlineName").value.trim();
+        const phone =
+            document.getElementById("offlinePhone").value.trim();
+        const service =
+            document.getElementById("offlineService").value;
+        const date =
+            document.getElementById("offlineDate").value;
+        const timeSlot =
+            document.getElementById("offlineTimeSlot").value;
+        const message =
+            document.getElementById("offlineMessage").value.trim();
 
-
-    dateInput.min = today;
-
-
-    // ================= CANCEL BOOKING =================
-
-    window.cancelBooking = function (bookingId) {
-
-        const confirmCancel =
-            confirm(
-                "Are you sure you want to cancel this booking?"
-            );
-
-
-        if (!confirmCancel) {
-
+        if (!/^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/.test(name)) {
+            offlineMessage.innerText =
+                "Enter a valid name using letters, spaces, hyphens, or apostrophes.";
             return;
-
         }
 
+        if (!/^[0-9]{10}$/.test(phone)) {
+            offlineMessage.innerText =
+                "Phone number must contain exactly 10 digits.";
+            return;
+        }
 
-        fetch(
-            `https://sai-photo-studio-backend.onrender.com/api/bookings/${bookingId}/cancel`,
-            {
-                method: "PUT"
+        if (!service || !date || !timeSlot) {
+            offlineMessage.innerText =
+                "Please select a service, date, and time slot.";
+            return;
+        }
+
+        setMinimumDate();
+
+        if (dateInput.min && date < dateInput.min) {
+            offlineMessage.innerText =
+                "Booking date cannot be in the past.";
+            return;
+        }
+
+        const times = timeSlot.split(" - ");
+
+        if (times.length !== 2) {
+            offlineMessage.innerText =
+                "Please select a valid time slot.";
+            return;
+        }
+
+        const booking = {
+            name,
+            phone,
+            service,
+            bookingDate: date,
+            startTime: times[0] + ":00",
+            endTime: times[1] + ":00",
+            timeSlot,
+            message,
+            bookingType: "OFFLINE",
+            status: "BOOKED"
+        };
+
+        try {
+            offlineMessage.innerText = "Saving booking...";
+
+            // IMPORTANT: use the protected /offline endpoint.
+            const response = await authenticatedFetch(`${API}/offline`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(booking)
+            });
+
+            if (response.status === 401 || response.status === 403) {
+                logout();
+                throw new Error("Please log in again.");
             }
-        )
 
-        .then(response => {
+            if (response.status === 409) {
+                throw new Error("This time slot is already booked.");
+            }
 
             if (!response.ok) {
-
                 throw new Error(
-                    "Failed to cancel booking."
+                    "Failed to add offline booking. Check the details and try again."
                 );
-
             }
 
-            return response.json();
+            offlineMessage.innerText =
+                "Offline booking added successfully!";
 
-        })
+            offlineForm.reset();
+            setMinimumDate();
 
-        .then(data => {
+            await loadBookings();
+        } catch (error) {
+            offlineMessage.innerText = error.message;
+        }
+    });
 
-            alert(
-                "Booking cancelled successfully."
+    // Cancel booking. Requires ADMIN authentication.
+    window.cancelBooking = async function (bookingId) {
+        if (!confirm("Are you sure you want to cancel this booking?")) {
+            return;
+        }
+
+        try {
+            const response = await authenticatedFetch(
+                `${API}/${bookingId}/cancel`,
+                { method: "PUT" }
             );
 
+            if (response.status === 401 || response.status === 403) {
+                logout();
+                throw new Error("Please log in again.");
+            }
 
-            // Refresh booking table
+            if (!response.ok) {
+                throw new Error("Failed to cancel booking.");
+            }
 
-            loadBookings();
-
-        })
-
-        .catch(error => {
-
-            alert(
-                error.message
-            );
-
+            alert("Booking cancelled successfully.");
+            await loadBookings();
+        } catch (error) {
+            alert(error.message);
             console.error(error);
-
-        });
-
+        }
     };
-
 });

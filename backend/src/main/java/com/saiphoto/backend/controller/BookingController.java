@@ -14,7 +14,6 @@ import java.util.*;
 
 @RestController
 @RequestMapping("/api/bookings")
-@CrossOrigin(origins = "*")
 public class BookingController {
 
     private final BookingRepository bookingRepository;
@@ -23,93 +22,98 @@ public class BookingController {
         this.bookingRepository = bookingRepository;
     }
 
-    // CREATE BOOKING
-@PostMapping
-public Booking createBooking(@RequestBody Booking booking) {
-
-    // Validate customer name
-    String name = booking.getName();
-
-    if (name == null ||
-            !name.trim().matches("[A-Za-z]+([ '-][A-Za-z]+)*")) {
-        throw new ResponseStatusException(
-                HttpStatus.BAD_REQUEST,
-                "Enter a valid customer name."
-        );
+    // CREATE ONLINE BOOKING - PUBLIC
+    @PostMapping
+    public Booking createBooking(@RequestBody Booking booking) {
+        return saveBooking(booking, "ONLINE");
     }
 
-    booking.setName(name.trim());
-
-    // Validate phone number
-    String phone = booking.getPhone();
-
-    if (phone == null || !phone.matches("[0-9]{10}")) {
-        throw new ResponseStatusException(
-                HttpStatus.BAD_REQUEST,
-                "Phone number must contain exactly 10 digits."
-        );
+    // CREATE OFFLINE BOOKING - ADMIN ONLY
+    @PostMapping("/offline")
+    public Booking createOfflineBooking(@RequestBody Booking booking) {
+        return saveBooking(booking, "OFFLINE");
     }
 
-    // Validate required booking details
-    if (booking.getService() == null ||
-            booking.getService().trim().isEmpty() ||
-            booking.getBookingDate() == null ||
-            booking.getStartTime() == null ||
-            booking.getEndTime() == null ||
-            booking.getTimeSlot() == null ||
-            booking.getTimeSlot().trim().isEmpty()) {
+    // COMMON BOOKING VALIDATION AND SAVING
+    private Booking saveBooking(Booking booking, String bookingType) {
 
-        throw new ResponseStatusException(
-                HttpStatus.BAD_REQUEST,
-                "Please provide all required booking details."
-        );
-    }
+        // Validate customer name
+        String name = booking.getName();
 
-    // Prevent past dates
-    if (booking.getBookingDate().isBefore(LocalDate.now())) {
-        throw new ResponseStatusException(
-                HttpStatus.BAD_REQUEST,
-                "Booking date cannot be in the past."
-        );
-    }
-
-    // Check duplicate booking
-    boolean alreadyBooked =
-            bookingRepository.existsByBookingDateAndStartTimeAndStatusNot(
-                    booking.getBookingDate(),
-                    booking.getStartTime(),
-                    "CANCELLED"
+        if (name == null ||
+                !name.trim().matches("[A-Za-z]+([ '-][A-Za-z]+)*")) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Enter a valid customer name."
             );
+        }
 
-    if (alreadyBooked) {
-        throw new ResponseStatusException(
-                HttpStatus.CONFLICT,
-                "This time slot is already booked."
-        );
-    }
+        booking.setName(name.trim());
 
-    // Set default booking type
-    if (booking.getBookingType() == null ||
-            booking.getBookingType().trim().isEmpty()) {
-        booking.setBookingType("ONLINE");
-    }
+        // Validate phone number
+        String phone = booking.getPhone();
 
-    // Set default booking status
-    if (booking.getStatus() == null ||
-            booking.getStatus().trim().isEmpty()) {
+        if (phone == null || !phone.matches("[0-9]{10}")) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Phone number must contain exactly 10 digits."
+            );
+        }
+
+        // Validate required booking details
+        if (booking.getService() == null ||
+                booking.getService().trim().isEmpty() ||
+                booking.getBookingDate() == null ||
+                booking.getStartTime() == null ||
+                booking.getEndTime() == null ||
+                booking.getTimeSlot() == null ||
+                booking.getTimeSlot().trim().isEmpty()) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Please provide all required booking details."
+            );
+        }
+
+        // Prevent past dates
+        if (booking.getBookingDate().isBefore(LocalDate.now())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Booking date cannot be in the past."
+            );
+        }
+
+        // Check duplicate booking
+        boolean alreadyBooked =
+                bookingRepository.existsByBookingDateAndStartTimeAndStatusNot(
+                        booking.getBookingDate(),
+                        booking.getStartTime(),
+                        "CANCELLED"
+                );
+
+        if (alreadyBooked) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "This time slot is already booked."
+            );
+        }
+
+        // Set booking type on the server
+        booking.setBookingType(bookingType);
+
+        // Set booking status on the server
         booking.setStatus("BOOKED");
+
+        return bookingRepository.save(booking);
     }
 
-    return bookingRepository.save(booking);
-}
-
-    // GET ALL BOOKINGS
+    // GET ALL BOOKINGS - ADMIN ONLY
     @GetMapping
     public List<Booking> getAllBookings() {
         return bookingRepository.findAll();
     }
 
-    // CANCEL BOOKING
+    // CANCEL BOOKING - ADMIN ONLY
     @PutMapping("/{id}/cancel")
     public Booking cancelBooking(@PathVariable int id) {
 
@@ -124,13 +128,22 @@ public Booking createBooking(@RequestBody Booking booking) {
         return bookingRepository.save(booking);
     }
 
-    // CHECK AVAILABILITY
+    // CHECK AVAILABILITY - PUBLIC
     @GetMapping("/availability")
     public List<Map<String, String>> getAvailability(
             @RequestParam String service,
             @RequestParam String date) {
 
-        LocalDate bookingDate = LocalDate.parse(date);
+        LocalDate bookingDate;
+
+        try {
+            bookingDate = LocalDate.parse(date);
+        } catch (Exception e) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Please provide a valid date."
+            );
+        }
 
         List<Booking> bookings =
                 bookingRepository.findByBookingDate(bookingDate);
