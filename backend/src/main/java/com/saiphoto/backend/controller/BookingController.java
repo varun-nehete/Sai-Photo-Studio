@@ -24,37 +24,84 @@ public class BookingController {
     }
 
     // CREATE BOOKING
-    @PostMapping
-    public Booking createBooking(@RequestBody Booking booking) {
+@PostMapping
+public Booking createBooking(@RequestBody Booking booking) {
 
-        boolean alreadyBooked =
-                bookingRepository.existsByBookingDateAndStartTimeAndStatusNot(
-                        booking.getBookingDate(),
-                        booking.getStartTime(),
-                        "CANCELLED"
-                );
+    // Validate customer name
+    String name = booking.getName();
 
-        if (alreadyBooked) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "This time slot is already booked."
-            );
-        }
-
-        // Set default booking type
-        if (booking.getBookingType() == null ||
-                booking.getBookingType().trim().isEmpty()) {
-            booking.setBookingType("ONLINE");
-        }
-
-        // Set default booking status
-        if (booking.getStatus() == null ||
-                booking.getStatus().trim().isEmpty()) {
-            booking.setStatus("BOOKED");
-        }
-
-        return bookingRepository.save(booking);
+    if (name == null ||
+            !name.trim().matches("[A-Za-z]+([ '-][A-Za-z]+)*")) {
+        throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Enter a valid customer name."
+        );
     }
+
+    booking.setName(name.trim());
+
+    // Validate phone number
+    String phone = booking.getPhone();
+
+    if (phone == null || !phone.matches("[0-9]{10}")) {
+        throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Phone number must contain exactly 10 digits."
+        );
+    }
+
+    // Validate required booking details
+    if (booking.getService() == null ||
+            booking.getService().trim().isEmpty() ||
+            booking.getBookingDate() == null ||
+            booking.getStartTime() == null ||
+            booking.getEndTime() == null ||
+            booking.getTimeSlot() == null ||
+            booking.getTimeSlot().trim().isEmpty()) {
+
+        throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Please provide all required booking details."
+        );
+    }
+
+    // Prevent past dates
+    if (booking.getBookingDate().isBefore(LocalDate.now())) {
+        throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Booking date cannot be in the past."
+        );
+    }
+
+    // Check duplicate booking
+    boolean alreadyBooked =
+            bookingRepository.existsByBookingDateAndStartTimeAndStatusNot(
+                    booking.getBookingDate(),
+                    booking.getStartTime(),
+                    "CANCELLED"
+            );
+
+    if (alreadyBooked) {
+        throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "This time slot is already booked."
+        );
+    }
+
+    // Set default booking type
+    if (booking.getBookingType() == null ||
+            booking.getBookingType().trim().isEmpty()) {
+        booking.setBookingType("ONLINE");
+    }
+
+    // Set default booking status
+    if (booking.getStatus() == null ||
+            booking.getStatus().trim().isEmpty()) {
+        booking.setStatus("BOOKED");
+    }
+
+    return bookingRepository.save(booking);
+}
 
     // GET ALL BOOKINGS
     @GetMapping

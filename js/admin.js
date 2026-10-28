@@ -18,12 +18,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Get form values
 
-        const name =
-            document.getElementById("offlineName").value;
+       const name =
+    document.getElementById("offlineName").value.trim();
 
-        const phone =
-            document.getElementById("offlinePhone").value;
+       const phone =
+    document.getElementById("offlinePhone").value.trim();
 
+       const offlineBookingMessage =
+    document.getElementById("offlineBookingMessage");
+
+       if (!/^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/.test(name)) {
+    offlineBookingMessage.innerText =
+        "Enter a valid name using letters, spaces, hyphens, or apostrophes.";
+    return;
+}
+
+       if (!/^[0-9]{10}$/.test(phone)) {
+    offlineBookingMessage.innerText =
+        "Phone number must contain exactly 10 digits.";
+    return;
+}
         const service =
             document.getElementById("offlineService").value;
 
